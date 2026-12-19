@@ -37,6 +37,9 @@ const config: NextConfig = {
     return [
       // Legacy static HTML redirects — add as needed
       { source: '/index.html',    destination: '/',         permanent: true },
+      // The Indexpo expo page was named for Hyderabad, but the June 2026
+      // edition it describes is in Mumbai (see tradeshow-events.json).
+      { source: '/expos/exhibition-stall-design-indexpo-hyderabad-2026-mumbai', destination: '/expos/exhibition-stall-design-indexpo-mumbai-2026', permanent: true },
       { source: '/services.html', destination: '/services', permanent: true },
       { source: '/about.html',    destination: '/about',    permanent: true },
     ]
