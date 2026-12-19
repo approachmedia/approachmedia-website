@@ -73,17 +73,20 @@ function buildPlaceNode(exhibition: Exhibition): JsonLdNode {
 // EVENT NODE (trade show / exhibition)
 // ─────────────────────────────────────────────
 
-function buildEventNode(exhibition: Exhibition, artworkId: string): JsonLdNode {
+function buildEventNode(exhibition: Exhibition, artworkId: string, pageUrl: string): JsonLdNode {
   const node: JsonLdNode = {
     '@type':               'Event',
-    '@id':                 `${SITE_URL}/portfolio/exhibition/${exhibition.slug}#event`,
+    // A fragment on the project page itself. The old id pointed at
+    // /portfolio/exhibition/<slug>, which was never a page, and crawlers
+    // followed it into a pile of 404s.
+    '@id':                 `${pageUrl}#event`,
     name:                  exhibition.name,
     eventAttendanceMode:   'https://schema.org/OfflineEventAttendanceMode',
     eventStatus:           'https://schema.org/EventScheduled',
     location:              buildPlaceNode(exhibition),
     about:                 { '@id': artworkId },
   }
-  if (exhibition.startDate) node.startDate = (exhibition.startDate as Date).toISOString().split('T')[0]
+  node.startDate = (exhibition.startDate as Date).toISOString().split('T')[0]
   if (exhibition.endDate)   node.endDate   = (exhibition.endDate   as Date).toISOString().split('T')[0]
   if (exhibition.organizer) node.organizer = { '@type': 'Organization', name: exhibition.organizer }
   if (exhibition.websiteUrl) node.url      = exhibition.websiteUrl
@@ -180,8 +183,10 @@ export function generateProjectSchema(project: ProjectWithRelations): { '@contex
     buildBreadcrumbNode(project),
   ]
 
-  if (project.exhibition) {
-    graph.push(buildEventNode(project.exhibition, artworkId))
+  // Only with a real start date: an Event without one is invalid, and that
+  // was most of the 147 invalid Events in Search Console.
+  if (project.exhibition?.startDate) {
+    graph.push(buildEventNode(project.exhibition, artworkId, `${SITE_URL}/portfolio/${project.slug}`))
   }
 
   // Merge any per-project schema overrides stored in seoMetadata.schemaOverride
@@ -250,7 +255,13 @@ export function generateProjectMetadata(project: ProjectWithRelations) {
     // photograph. socialImage keeps the two in step by construction.
     twitter: social.twitter,
     alternates: {
-      canonical: seo?.canonicalUrl ?? `${SITE_URL}/portfolio/${project.slug}`,
+      // A stored canonical is used only when it is an absolute URL on the
+      // canonical origin. Anything else (a bare host such as the Railway
+      // domain, a relative path, the non-www host) is how a page ends up
+      // declaring a canonical that crawlers resolve as a path on this site.
+      canonical: seo?.canonicalUrl?.startsWith(`${SITE_URL}/`)
+        ? seo.canonicalUrl
+        : `${SITE_URL}/portfolio/${project.slug}`,
     },
     robots: seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   }

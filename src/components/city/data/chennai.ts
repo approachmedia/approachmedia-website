@@ -5,8 +5,8 @@ const shows = buildCityShows(/chennai/i)
 
 export const chennaiData: CityPageData = {
   citySlug: 'chennai',
-  metaTitle: 'Exhibition Stall Designer in Chennai | 6000+ Stalls Built',
-  metaDescription: 'Exhibition stall designer in Chennai for CTC and Chennai Trade Centre. 23+ years, 6000+ stalls, turnkey build. Get costing in 48 hours.',
+  metaTitle: 'Exhibition Stalls in Chennai | Stall Designer for CTC',
+  metaDescription: 'Exhibition stall design and fabrication in Chennai for Chennai Trade Centre shows. 6000+ stalls since 2002, built and tested before dispatch.',
   canonicalPath: '/exhibition-stall-designer-chennai',
 
   eyebrow: 'Chennai Exhibition Stall Design & Fabrication',

@@ -21,8 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true, isFeatured: true },
         orderBy: { updatedAt: 'desc' },
       }),
-      prisma.industry.findMany({ select: { slug: true } }),
-      prisma.stallType.findMany({ select: { slug: true } }),
+      // Only filters with at least one published project: an empty filter
+      // page is noindex, and a sitemap lists only indexable URLs.
+      prisma.industry.findMany({ where: { projects: { some: { project: { status: 'published' } } } }, select: { slug: true } }),
+      prisma.stallType.findMany({ where: { projects: { some: { project: { status: 'published' } } } }, select: { slug: true } }),
     ])
   } catch {
     // DB not reachable — return static pages only
@@ -118,9 +120,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ]
 
+  // Netherlands, Singapore, France, Spain and Malaysia are noindex (Search
+  // Console, Dec 2026: positions 40-80, no clicks), so they are left out here;
+  // a sitemap must list only indexable URLs. The pages themselves still serve.
   const countryPages: MetadataRoute.Sitemap = [
-    'uae', 'singapore', 'malaysia', 'china', 'bangladesh', 'nepal',
-    'germany', 'france', 'italy', 'spain', 'netherlands', 'usa', 'kenya-africa',
+    'uae', 'china', 'bangladesh', 'nepal', 'germany', 'italy', 'usa', 'kenya-africa',
   ].map(slug => ({
     url:             `${SITE_URL}/exhibition-stall-design-agency-${slug}`,
     lastModified:    BUILD_TIME,

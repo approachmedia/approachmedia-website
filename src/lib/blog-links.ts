@@ -17,6 +17,11 @@
 export type InternalLink = { anchor: string; href: string }
 
 export const INTERNAL_LINKS: Record<string, InternalLink[]> = {
+  'plastivision-2027-exhibitor-guide': [
+    // City-page links (Search Console, Dec 2026: these pages rank 8-20 and
+    // need internal links more than anything else on the site).
+    { anchor: 'Bombay Exhibition Centre (NESCO), Mumbai', href: '/exhibition-stall-designer-mumbai' },
+  ],
   'build-more-than-a-booth-acetech-orgatec-2026': [
     { anchor: 'three stalls we designed and fabricated', href: '/portfolio' },
     { anchor: 'designed backwards from a feeling',      href: '/services/exhibition-stall-design' },
@@ -129,6 +134,9 @@ export const INTERNAL_LINKS: Record<string, InternalLink[]> = {
   ],
 
   'yashobhoomi-iicc-delhi-exhibitor-guide': [
+    // City-page links (Search Console, Dec 2026: these pages rank 8-20 and
+    // need internal links more than anything else on the site).
+    { anchor: "Delhi's exhibition map", href: '/exhibition-stall-designer-delhi' },
     { anchor: '100% mock-up testing in the workshop', href: '/services/custom-booth-fabrication' },
     { anchor: 'Get it to your stall builder',         href: '/services/turnkey-project-management' },
     { anchor: 'split-venue guide',                    href: '/blog/cphi-pmec-india-2026-split-venue-guide' },
@@ -141,6 +149,9 @@ export const INTERNAL_LINKS: Record<string, InternalLink[]> = {
   // satisfied by this, not by a person remembering.
 
   'cphi-pmec-india-2026-split-venue-guide': [
+    // City-page links (Search Console, Dec 2026: these pages rank 8-20 and
+    // need internal links more than anything else on the site).
+    { anchor: 'opposite ends of Delhi NCR', href: '/exhibition-stall-designer-delhi' },
     { anchor: 'India Expo Mart guide', href: '/blog/india-expo-mart-greater-noida-exhibitor-guide' },
   ],
 
@@ -152,6 +163,9 @@ export const INTERNAL_LINKS: Record<string, InternalLink[]> = {
   ],
 
   'india-expo-mart-greater-noida-exhibitor-guide': [
+    // City-page links (Search Console, Dec 2026: these pages rank 8-20 and
+    // need internal links more than anything else on the site).
+    { anchor: 'eastern edge of Delhi NCR', href: '/exhibition-stand-builders-in-noida' },
     { anchor: 'mock-up test in the 30,000 sq ft Ahmedabad workshop', href: '/services/custom-booth-fabrication' },
   ],
 

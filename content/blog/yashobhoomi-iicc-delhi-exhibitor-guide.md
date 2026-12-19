@@ -1,5 +1,5 @@
 ---
-seoTitle: "Yashobhoomi (IICC) Delhi Exhibitor's Guide: 2026 Shows & Stall Planning"
+seoTitle: "Yashobhoomi (IICC) Delhi: Halls, 2026 Shows & Stall Guide"
 metaDescription: "Yashobhoomi — the India International Convention & Expo Centre in Dwarka, Delhi — hosts SEMICON India, CMPL Expo, CPHI India and Zak Doors & Windows through 2026. An exhibitor's guide to Delhi's newest major venue."
 slug: "yashobhoomi-iicc-delhi-exhibitor-guide"
 h1: "Exhibitor's Guide to Yashobhoomi (IICC), New Delhi"

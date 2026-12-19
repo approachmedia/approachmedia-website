@@ -26,8 +26,8 @@ const CALENDAR_FAQS = [
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: { absolute: 'India Trade Show Calendar 2026 | Exhibition Dates & Venues' },
-  description: 'India trade show calendar 2026 with dates, venues and cities for every major exhibition. Plan your stall early and lock fabrication slots.',
+  title: { absolute: 'Trade Show Calendar 2026–2027 India | Dates & Venues' },
+  description: 'India trade show calendar 2026–2027: dates, venues and cities for every major exhibition. Filter by month or industry and plan your stall early.',
   alternates: { canonical: '/tradeshow-calendar' },
 }
 

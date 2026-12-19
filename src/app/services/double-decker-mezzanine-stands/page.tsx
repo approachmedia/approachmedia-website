@@ -19,12 +19,12 @@ import { INTRO, BLOCKS } from '../_content/double-decker-mezzanine-stands'
 import { socialImage } from '@/lib/seo/social-image'
 import Showcase from '@/components/site/showcase/Showcase'
 export const metadata = {
-  title: { absolute: "Double Decker & Mezzanine Stall Design | Approach Media" },
-  description: "Double decker and mezzanine exhibition stall design with certified load engineering. 23+ years, 6000+ stalls. Get a two-storey concept and costing.",
+  title: { absolute: "Mezzanine Stall Design | Double Decker Exhibition Stands" },
+  description: "Mezzanine and double decker exhibition stall design with load engineering, mock-up testing and venue approvals. 6000+ stalls since 2002.",
   alternates: { canonical: `${SITE_URL}/services/double-decker-mezzanine-stands` },
   openGraph: {
-    title: "Double Decker & Mezzanine Stall Design | Approach Media",
-    description: "Double decker and mezzanine exhibition stall design with certified load engineering. 23+ years, 6000+ stalls. Get a two-storey concept and costing.",
+    title: "Mezzanine Stall Design | Double Decker Exhibition Stands",
+    description: "Mezzanine and double decker exhibition stall design with load engineering, mock-up testing and venue approvals. 6000+ stalls since 2002.",
     url: `${SITE_URL}/services/double-decker-mezzanine-stands`,
     ...socialImage().openGraph,
   },

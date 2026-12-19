@@ -1,6 +1,6 @@
 ---
-seoTitle: "Helipad Exhibition Centre, Gandhinagar: Exhibitor's Guide (2026 Shows)"
-metaDescription: "Every major show at Helipad Exhibition Centre, Gandhinagar through 2026 — PharmaTech Expo, Global Solar Expo, Agri Asia, Aluminium Bharat, Khadhya Khurak — plus how to plan a stall for Gujarat's busiest expo ground."
+seoTitle: "Helipad Ground Gandhinagar: Exhibition Centre Guide 2026"
+metaDescription: "Helipad Exhibition Centre, Gandhinagar: the major 2026 shows held on the ground and how to plan a stall for Gujarat's busiest expo venue."
 slug: "helipad-exhibition-centre-gandhinagar-guide"
 h1: "Exhibitor's Guide to Helipad Exhibition Centre, Gandhinagar"
 schema: ["Article", "FAQPage", "BreadcrumbList"]

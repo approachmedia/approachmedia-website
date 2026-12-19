@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: { absolute: "Exhibition Stall Design Agency in France | Paris" },
   description: 'Approach Media is an exhibition stall design agency in France — custom booth design, 3D concepts, fabrication, branding, installation and dismantling for Paris, Lyon, Cannes, Marseille, Bordeaux and Lille.',
   alternates: { canonical: `${SITE_URL}/exhibition-stall-design-agency-france` },
+  // Ranked 40-80 with no clicks (Search Console, Dec 2026). Kept live for
+  // anyone who arrives, out of the index until it has real projects to show.
+  robots: { index: false, follow: true },
 }
 
 // ── Data ─────────────────────────────────────────────────────

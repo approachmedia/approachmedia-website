@@ -111,12 +111,11 @@ export default function ExpoPageTemplate({ data }: { data: ExpoPageData }) {
     areaServed: { '@type': 'City', name: data.city },
     serviceType: 'Exhibition Stall Design and Fabrication',
     description: data.metaDescription,
-    event: {
-      '@type': 'Event',
-      name: data.title,
-      startDate: `${data.year}-${data.month}`,
-      location: { '@type': 'Place', name: data.venue },
-    },
+    // No nested Event: the dataset holds a month and year only ("2026-JUN"),
+    // which is not a valid startDate, and Google reported every one of these
+    // as an invalid Event. Approach Media is not the organiser either; the
+    // page is the stall-design service for the show, which this node says.
+    url: `${SITE_URL}/expos/${data.slug}`,
   })
 
   return (

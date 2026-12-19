@@ -53,6 +53,8 @@ const HEALTH_PATH = '/api/health'
  * Keys must be lowercase and have no trailing slash — lookup normalises both.
  */
 const LEGACY_REDIRECTS: Record<string, string> = {
+  // The WordPress home page lived at /home/ as well as at the root.
+  '/home': '/',
   // Ranking on "exhibition stall design agency"; the source page carried the
   // "designinging" typo, so both spellings are mapped.
   '/exhibition-stall-designinging-company': '/exhibition-stand-builders-in-ahmedabad',
@@ -142,9 +144,42 @@ const AD_DISPLAY_PATHS: Record<string, string> = {
  * route handlers under /casestudy and /upcoming_events__exhibitions.
  */
 const LEGACY_PREFIXES: { prefix: string; target: string }[] = [
+  // Exhibition archive pages from the old portfolio, and the @id the Event
+  // schema used to point at (never a real page). The show's projects are on
+  // the portfolio, so that is the closest live page.
+  { prefix: '/portfolio/exhibition', target: '/portfolio' },
   { prefix: '/exhibitions/list', target: '/expos' },
   { prefix: '/exhibitions',      target: '/expos' },
 ]
+
+/**
+ * The WordPress country pages were /exhibition-stall-design-agency-in-<x>/;
+ * the current ones drop the "in". Only countries with a live page are
+ * mapped, so an unknown one still 404s rather than redirecting to nothing.
+ */
+const COUNTRY_PAGES = new Set([
+  'bangladesh', 'china', 'france', 'germany', 'italy', 'kenya-africa', 'malaysia', 'nepal',
+  'netherlands', 'singapore', 'spain', 'uae', 'usa',
+])
+const COUNTRY_ALIASES: Record<string, string> = { kenya: 'kenya-africa', africa: 'kenya-africa', dubai: 'uae' }
+
+function countryTarget(key: string) {
+  const m = key.match(/^\/exhibition-stall-design-agency-in-([a-z-]+)$/)
+  if (!m) return undefined
+  const c = COUNTRY_ALIASES[m[1]] ?? m[1]
+  return COUNTRY_PAGES.has(c) ? `/exhibition-stall-design-agency-${c}` : undefined
+}
+
+/**
+ * An old build wrote the Railway hostname into links without a scheme, so
+ * crawlers resolved them as paths: /approachmedia-website-production.up.
+ * railway.app/portfolio/x. The code no longer does this (see site-url.ts);
+ * this sends the URLs Google already collected to the page they meant.
+ */
+const RAILWAY_PATH_PREFIX = /^\/[a-z0-9-]+\.up\.railway\.app(?=\/|$)/i
+
+/** Old WordPress asset trees. Gone for good, so 410 rather than 404. */
+const GONE_PREFIXES = ['/wp-content', '/wp-includes', '/wp-admin', '/wp-json', '/xmlrpc.php', '/wp-login.php']
 
 function normalise(pathname: string) {
   return pathname.toLowerCase().replace(/\/+$/, '') || '/'
@@ -154,7 +189,7 @@ function legacyTarget(pathname: string) {
   const key = normalise(pathname)
   if (LEGACY_REDIRECTS[key]) return LEGACY_REDIRECTS[key]
   const prefixed = LEGACY_PREFIXES.find(p => key === p.prefix || key.startsWith(`${p.prefix}/`))
-  return prefixed?.target
+  return prefixed?.target ?? countryTarget(key)
 }
 
 function adDisplayTarget(pathname: string) {
@@ -176,6 +211,18 @@ export function middleware(request: NextRequest) {
 
   // Before anything else, whatever the host.
   if (pathname === HEALTH_PATH) return NextResponse.next()
+
+  // Railway hostname glued into the path by an old build: strip it, one hop.
+  if (RAILWAY_PATH_PREFIX.test(pathname)) {
+    const rest = pathname.replace(RAILWAY_PATH_PREFIX, '').replace(/\/+$/, '') || '/'
+    return NextResponse.redirect(`${CANONICAL_ORIGIN}${rest}`, 301)
+  }
+
+  // WordPress internals: 410 Gone, so they drop out of the index quickly.
+  const lower = pathname.toLowerCase()
+  if (GONE_PREFIXES.some(p => lower === p || lower.startsWith(`${p}/`))) {
+    return new NextResponse('Gone', { status: 410, headers: { 'X-Robots-Tag': 'noindex' } })
+  }
 
   // Stale sitemap index still referenced in Search Console; 404 today.
   if (pathname === '/sitemap_index.xml') {

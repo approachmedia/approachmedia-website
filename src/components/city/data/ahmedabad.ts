@@ -7,8 +7,8 @@ const shows = buildCityShows(/ahmedabad/i)
 
 export const ahmedabadData: CityPageData = {
   citySlug: 'ahmedabad',
-  metaTitle: 'Exhibition Stall Designer in Ahmedabad | 6000+ Stalls Built',
-  metaDescription: 'Exhibition stall designer in Ahmedabad with 23+ years and 6000+ stalls delivered. Design, fabrication and on-site handover. Get costing in 48 hours.',
+  metaTitle: 'Exhibition Stall Designer in Ahmedabad | Since 2002',
+  metaDescription: 'Exhibition stall designer and fabricator in Ahmedabad since 2002. 6000+ stalls built in our 30,000 sq ft workshop. Share your show for a 3D concept.',
   canonicalPath: '/exhibition-stand-builders-in-ahmedabad',
 
   eyebrow: 'Ahmedabad · Gujarat · India',

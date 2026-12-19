@@ -15,7 +15,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const industry = await prisma.industry.findUnique({ where: { slug } })
   if (!industry) return {}
+  const count = await prisma.project.count({
+    where: { status: 'published', industries: { some: { industryId: industry.id } } },
+  })
   return {
+    // An empty filter page is thin content: served, but kept out of the index.
+    ...(count === 0 ? { robots: { index: false, follow: true } } : {}),
     title: { absolute: `${industry.name} Exhibition Stall Design | Portfolio` },
     description: `Custom exhibition stand designs for the ${industry.name} sector. Browse ${industry.name} trade show booth fabrication projects by Approach Media.`,
     alternates: { canonical: `${SITE_URL}/portfolio/industry/${slug}` },

@@ -6,8 +6,8 @@ const shows = buildCityShows(/mumbai|navi mumbai|bombay/i)
 
 export const mumbaiData: CityPageData = {
   citySlug: 'mumbai',
-  metaTitle: 'Exhibition Stall Designer in Mumbai | 6000+ Stalls Built',
-  metaDescription: 'Exhibition stall designer in Mumbai for BEC, NESCO and Jio World. 23+ years, 6000+ stalls, turnkey fabrication. Get a concept and costing in 48 hours.',
+  metaTitle: 'Exhibition Stall Design Company in Mumbai | BEC, Jio World',
+  metaDescription: 'Exhibition stall design company in Mumbai for BEC NESCO and Jio World Convention Centre. 6000+ stalls since 2002, design to dismantle. Get a concept.',
   canonicalPath: '/exhibition-stall-designer-mumbai',
 
   eyebrow: 'Mumbai · Maharashtra · India',

@@ -78,12 +78,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       mainEntityOfPage: url,
       url,
       ...(image ? { image: image.src } : {}),
-      author: {
-        '@type': 'Person',
-        name: 'Mehul',
-        jobTitle: 'Director',
-        worksFor: { '@type': 'Organization', name: ORG_NAME },
-      },
+      // Posts bylined to the company are authored by the Organization, not
+      // by a person who did not write them.
+      author: post.author.startsWith('Approach Media')
+        ? { '@type': 'Organization', name: ORG_NAME, url: SITE_URL }
+        : {
+            '@type': 'Person',
+            name: 'Mehul',
+            jobTitle: 'Director',
+            worksFor: { '@type': 'Organization', name: ORG_NAME },
+          },
       publisher: { '@type': 'Organization', name: ORG_NAME, logo: ORG_LOGO },
     },
     breadcrumb([
@@ -92,6 +96,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ]),
   ]
   if (post.faqs.length > 0) graph.push(faqPage(post.faqs))
+
+  // A film embedded in the body is the post's main content, so it gets a
+  // VideoObject (Search Console, Dec 2026: 95 pages with video, 0 indexed).
+  // The site's background clips are decorative and deliberately carry none.
+  const ytId = post.html.match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})/)?.[1]
+  if (ytId) {
+    graph.push({
+      '@type': 'VideoObject',
+      name: post.h1,
+      description: post.metaDescription,
+      thumbnailUrl: [`https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`],
+      uploadDate: `${post.datePublished}T00:00:00+05:30`,
+      embedUrl: `https://www.youtube.com/embed/${ytId}`,
+      contentUrl: `https://www.youtube.com/watch?v=${ytId}`,
+      publisher: { '@type': 'Organization', name: ORG_NAME, logo: ORG_LOGO },
+    })
+  }
 
   return (
     <main>

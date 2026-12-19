@@ -14,10 +14,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug }    = await params
   const stallType   = await prisma.stallType.findUnique({ where: { slug } })
   if (!stallType) return {}
+  const count = await prisma.project.count({
+    where: { status: 'published', stallTypes: { some: { stallTypeId: stallType.id } } },
+  })
   return {
     title: { absolute: `${stallType.name} Exhibition Stands | Design Portfolio` },
-    description: `${stallType.name} exhibition stand design and fabrication projects by Approach Media. Browse completed builds across India.`,
+    description: `${count} ${stallType.name.toLowerCase()} exhibition stall${count === 1 ? '' : 's'} designed and built by Approach Media, with photographs, sizes and the show each was built for.`,
     alternates: { canonical: `${SITE_URL}/portfolio/type/${slug}` },
+    // An empty filter page is thin content: served, but kept out of the index.
+    ...(count === 0 ? { robots: { index: false, follow: true } } : {}),
   }
 }
 
@@ -41,7 +46,10 @@ export default async function StallTypePage({ params }: { params: Promise<{ slug
         lines={[{ text: stallType.name, accent: true }, { text: 'Projects' }]}
         photos={heroPhotos(projects)}
       >
-        {stallType.description && <p>{stallType.description}</p>}
+        <p>
+          {stallType.description ||
+            `${projects.length} ${stallType.name.toLowerCase()} stall${projects.length === 1 ? '' : 's'} from our portfolio, each with its size, its show and the brief it answered.`}
+        </p>
       </PortfolioHero>
 
       <div className="pfx-wrap mt-16">

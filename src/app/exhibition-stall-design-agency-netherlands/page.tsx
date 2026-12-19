@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description:
     'Approach Media is an exhibition stall design agency in the Netherlands -- custom booth design, 3D concepts, fabrication, branding, installation and dismantling for ISE Amsterdam, Interclean, Aquatech and major Dutch trade fairs.',
   alternates: { canonical: `${SITE_URL}/exhibition-stall-design-agency-netherlands` },
+  // Ranked 40-80 with no clicks (Search Console, Dec 2026). Kept live for
+  // anyone who arrives, out of the index until it has real projects to show.
+  robots: { index: false, follow: true },
 }
 
 const data: CountryPageData = {

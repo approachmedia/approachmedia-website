@@ -1,6 +1,6 @@
 ---
-seoTitle: "Exhibition Stall Design & Fabrication Cost in India (2026): Real Rates"
-metaDescription: "Custom exhibition stall design and fabrication in India costs ₹7,000–₹25,000 per sq metre depending on the design. Here's what moves you within that range, what the quote won't include, and how to budget — from a fabricator with 23+ years and 6000+ stalls built."
+seoTitle: "Exhibition Stall Design Cost in India (2026): Price Guide"
+metaDescription: "Custom stall design and fabrication in India costs ₹7,000–₹25,000 per sq metre. What moves the price, what quotes leave out, and how to budget."
 slug: "exhibition-stall-design-cost-india"
 h1: "How Much Does Exhibition Stall Design & Fabrication Cost in India? (2026 Rates)"
 schema: ["Article", "FAQPage", "BreadcrumbList"]

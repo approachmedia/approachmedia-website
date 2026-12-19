@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: { absolute: "Exhibition Stall Design Agency in Singapore | Booth Build" },
   description: 'Approach Media is an exhibition stall design agency in Singapore — custom booth design, 3D concepts, fabrication, branding, installation and dismantling for Singapore Airshow, Food & Hotel Asia, GITEX Asia, CommunicAsia and more.',
   alternates: { canonical: `${SITE_URL}/exhibition-stall-design-agency-singapore` },
+  // Ranked 40-80 with no clicks (Search Console, Dec 2026). Kept live for
+  // anyone who arrives, out of the index until it has real projects to show.
+  robots: { index: false, follow: true },
 }
 
 const data: CountryPageData = {
